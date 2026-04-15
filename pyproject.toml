@@ -1,0 +1,28 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/static/*"]
+
+[tool.pylint.main]
+ignore = ["static"]
+persistent = false
+
+[tool.pylint.messages_control]
+disable = [
+  "missing-module-docstring",
+  "missing-class-docstring",
+  "missing-function-docstring",
+  "too-few-public-methods",
+  "line-too-long",
+  "duplicate-code",
+  "invalid-name",
+  "too-many-arguments",
+  "too-many-positional-arguments",
+  "trailing-newlines"
+]
+
+[tool.pylint.format]
+max-line-length = 120
