@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+supportflow.db
+test.db
+.venv/
+.venv311/
+venv/
