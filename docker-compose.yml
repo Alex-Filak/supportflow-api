@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/supportflow.db
+      SECRET_KEY: ${SECRET_KEY:-supportflow-local-secret}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      ENABLE_TELEGRAM_NOTIFICATIONS: ${ENABLE_TELEGRAM_NOTIFICATIONS:-false}
+    volumes:
+      - .:/app
+      - supportflow_data:/data
+
+volumes:
+  supportflow_data:
