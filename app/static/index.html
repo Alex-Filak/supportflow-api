@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SuportFlow Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>SuportFlow</h1>
+        <p>Technical support API dashboard</p>
+      </div>
+      <div class="auth-summary">
+        <span id="authStatus" class="status-pill status-off">No token</span>
+        <div id="currentUserInfo">Not logged in</div>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <a href="#login">Login</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#categories">Categories</a>
+      <a href="#skills">Agent Skills</a>
+      <a href="#comments">Comments</a>
+      <a href="#assignment">Auto Assigment</a>
+      <a href="#telegram">Telegram Demo</a>
+      <a href="#status">API Status</a>
+    </nav>
+
+    <main class="dashboard">
+      <section id="login" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Login</h2>
+            <p>Authenticate and store the JWT token locally for API calls.</p>
+          </div>
+          <button id="loadMeBtn" class="secondary">Load current user</button>
+        </div>
+
+        <div class="form-grid">
+          <label>Email
+            <input id="loginEmail" type="email" value="admin@example.com" autocomplete="username">
+          </label>
+          <label>Password
+            <input id="loginPassword" type="password" value="admin123" autocomplete="current-password">
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="loginBtn">Login</button>
+          <button id="logoutBtn" class="danger">Logout</button>
+        </div>
+
+        <div class="quick-logins"><button data-demo-email="admin@example.com" data-demo-password="admin123" class="secondary">Login as Admin</button><button data-demo-email="client@example.com" data-demo-password="client123" class="secondary">Login as Client</button><button data-demo-email="agent1@example.com" data-demo-password="agent123" class="secondary">Login as Agent 1</button><button data-demo-email="agent2@example.com" data-demo-password="agent123" class="secondary">Login as Agent 2</button></div>
+        <div id="authMessage" class="message info">Ready to log in.</div>
+      </section>
+
+      <section id="tickets" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Tickets</h2>
+            <p>Create, filter, inspect, update, and delete support tickets.</p>
+          </div>
+          <button id="loadTicketsBtn" class="secondary">Load tickets</button>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Create Ticket</h3>
+            <label>Title
+              <input id="ticketTitle" placeholder="Cannot log in">
+            </label>
+            <label>Description
+              <textarea id="ticketDescription" rows="4" placeholder="Password reset page gives an error"></textarea>
+            </label>
+            <div class="form-grid">
+              <label>Category ID
+                <input id="ticketCategory" type="number" min="1" value="1">
+              </label>
+              <label>Priority
+                <select id="ticketPriority">
+                  <option>low</option>
+                  <option selected>medium</option>
+                  <option>high</option>
+                  <option>critical</option>
+                </select>
+              </label>
+              <label>Complexity
+                <select id="ticketComplexity">
+                  <option>1</option>
+                  <option>2</option>
+                  <option selected>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                </select>
+              </label>
+            </div>
+            <button id="createTicketBtn">Create ticket</button>
+          </div>
+
+          <div>
+            <h3>Filters</h3>
+            <div class="form-grid">
+              <label>Status
+                <select id="filterStatus">
+                  <option value="">Any</option>
+                  <option>open</option>
+                  <option>in_progress</option>
+                  <option>resolved</option>
+                  <option>closed</option>
+                </select>
+              </label>
+              <label>Priority
+                <select id="filterPriority">
+                  <option value="">Any</option>
+                  <option>low</option>
+                  <option>medium</option>
+                  <option>high</option>
+                  <option>critical</option>
+                </select>
+              </label>
+              <label>Category ID
+                <input id="filterCategory" type="number" min="1">
+              </label>
+              <label>Assigned Agent ID
+                <input id="filterAgent" type="number" min="1">
+              </label>
+            </div>
+            <button id="clearTicketFiltersBtn" class="secondary">Clear filters</button>
+          </div>
+        </div>
+
+        <div id="ticketMessage" class="message info">Ticket responses will appear below.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Complexity</th>
+                <th>Status</th>
+                <th>Category</th>
+                <th>Client</th>
+                <th>Agent</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsBody">
+              <tr><td colspan="10" class="empty">No tickets loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="categories" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Categories</h2>
+            <p>Admin tools for support ticket categories.</p>
+          </div>
+          <button id="loadCategoriesBtn" class="secondary">List categories</button>
+        </div>
+
+        <div class="three-col">
+          <div>
+            <h3>Create</h3>
+            <label>Name
+              <input id="categoryName" placeholder="Billing">
+            </label>
+            <label>Description
+              <textarea id="categoryDescription" rows="3" placeholder="Payment and invoice questions"></textarea>
+            </label>
+            <button id="createCategoryBtn">Create category</button>
+          </div>
+          <div>
+            <h3>Update</h3>
+            <label>Category ID
+              <input id="updateCategoryId" type="number" min="1">
+            </label>
+            <label>Name
+              <input id="updateCategoryName" placeholder="Optional new name">
+            </label>
+            <label>Description
+              <textarea id="updateCategoryDescription" rows="3" placeholder="Optional new description"></textarea>
+            </label>
+            <button id="updateCategoryBtn">Update category</button>
+          </div>
+          <div>
+            <h3>Delete</h3>
+            <label>Category ID
+              <input id="deleteCategoryId" type="number" min="1">
+            </label>
+            <button id="deleteCategoryBtn" class="danger">Delete category</button>
+          </div>
+        </div>
+
+        <div id="categoryMessage" class="message info">Category results will appear here.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Description</th></tr></thead>
+            <tbody id="categoriesBody"><tr><td colspan="3" class="empty">No categories loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="skills" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Agent Skills</h2>
+            <p>Admin tools for assigning category skill levels to support agents.</p>
+          </div>
+          <button id="loadSkillsBtn" class="secondary">Load skills by agent ID</button>
+        </div>
+
+        <div class="three-col">
+          <div>
+            <h3>Create Skill</h3>
+            <label>Agent ID
+              <input id="skillAgentId" type="number" min="1">
+            </label>
+            <label>Category ID
+              <input id="skillCategoryId" type="number" min="1">
+            </label>
+            <label>Skill Level
+              <select id="skillLevel">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option>
+              </select>
+            </label>
+            <button id="createSkillBtn">Create skill</button>
+          </div>
+          <div>
+            <h3>Update Skill</h3>
+            <label>Skill ID
+              <input id="updateSkillId" type="number" min="1">
+            </label>
+            <label>New Skill Level
+              <select id="updateSkillLevel">
+                <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+              </select>
+            </label>
+            <button id="updateSkillBtn">Update skill</button>
+          </div>
+          <div>
+            <h3>Delete Skill</h3>
+            <label>Skill ID
+              <input id="deleteSkillId" type="number" min="1">
+            </label>
+            <button id="deleteSkillBtn" class="danger">Delete skill</button>
+          </div>
+        </div>
+
+        <div id="skillMessage" class="message info">Skill results will appear here.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Agent ID</th><th>Category ID</th><th>Skill Level</th></tr></thead>
+            <tbody id="skillsBody"><tr><td colspan="4" class="empty">No skills loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="comments" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Comments</h2>
+            <p>Add, load, and delete comments for tickets you can access.</p>
+          </div>
+          <button id="loadCommentsBtn" class="secondary">Load comments</button>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Add Comment</h3>
+            <label>Ticket ID
+              <input id="commentTicketId" type="number" min="1">
+            </label>
+            <label>Text
+              <textarea id="commentText" rows="4" placeholder="Comment text"></textarea>
+            </label>
+            <button id="addCommentBtn">Add comment</button>
+          </div>
+          <div>
+            <h3>Delete Comment</h3>
+            <label>Comment ID
+              <input id="deleteCommentId" type="number" min="1">
+            </label>
+            <button id="deleteCommentBtn" class="danger">Delete comment</button>
+          </div>
+        </div>
+
+        <div id="commentMessage" class="message info">Comment results will appear here.</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Author ID</th><th>Text</th><th>Created</th></tr></thead>
+            <tbody id="commentsBody"><tr><td colspan="4" class="empty">No comments loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="assignment" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Auto Assignment</h2>
+            <p>Run the scoring algorithm and assign the best support agent.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div>
+            <label>Ticket ID
+              <input id="assignTicketId" type="number" min="1">
+            </label>
+            <button id="autoAssignBtn">Auto assign ticket</button>
+          </div>
+          <div class="formula">
+            <strong>Scoring formula</strong>
+            <code>score = skill_level * 10 - active_tickets * 2 - urgent_tickets * 3 + priority_bonus - complexity_penalty</code>
+          </div>
+        </div>
+
+        <div id="assignmentMessage" class="message info">Assignment response will appear here.</div>
+        <pre id="assignmentOutput" class="json-output">{}</pre>
+      </section>
+
+      <section id="telegram" class="card">
+        <div class="section-head">
+          <div>
+            <h2>Telegram Demo</h2>
+            <p>Optional notification behavior for assignment demos.</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <p>Telegram notification is optional. It is triggered after successful auto-assignment. If Telegram is disabled or unavailable, assignment still works. The auto-assignment response shows <code>telegram_notification_sent</code> as <code>true</code> or <code>false</code>.</p>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Update My Telegram Chat ID</h3>
+            <label>telegram_chat_id
+              <input id="telegramChatId" placeholder="123456789">
+            </label>
+            <button id="updateTelegramBtn">Update profile</button>
+          </div>
+          <div>
+            <h3>Current Profile</h3>
+            <pre id="profileOutput" class="json-output">{}</pre>
+          </div>
+        </div>
+        <div id="telegramMessage" class="message info">Telegram profile updates appear here.</div>
+      </section>
+
+      <section id="status" class="card">
+        <div class="section-head">
+          <div>
+            <h2>API Status</h2>
+            <p>Check whether the FastAPI backend is responding.</p>
+          </div>
+          <button id="healthBtn" class="secondary">Check API Health</button>
+        </div>
+        <div id="healthMessage" class="message info">Health check result will appear here.</div>
+        <pre id="healthOutput" class="json-output">{}</pre>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Last API Response</h2>
+            <p>Raw response from the latest action.</p>
+          </div>
+          <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">Open Swagger</a>
+        </div>
+        <pre id="globalOutput" class="json-output">{}</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
